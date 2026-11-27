@@ -100,65 +100,68 @@ export function WorkGallery() {
 
       <div className="mx-auto mt-12 max-w-[88rem] px-5 pb-16 sm:mt-16 sm:px-8">
         <div className="grid gap-6 sm:grid-cols-2 sm:gap-7 lg:gap-8">
-          {list.map((p, i) => (
-            <motion.article
-              key={p.slug}
-              layout
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: Math.min(i, 5) * 0.05 }}
-              /* First card in each pair-row spans full width on large screens for rhythm */
-              className={cn(i % 5 === 0 && "sm:col-span-2")}
-            >
-              <Link href={`/work/${p.slug}`} className="group block">
-                <div
-                  className={cn(
-                    "relative w-full overflow-hidden rounded-2xl border border-line bg-elevated transition-colors duration-500 group-hover:border-line-strong",
-                    i % 5 === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
-                  )}
-                >
-                  <Image
-                    src={coverOf(p)}
-                    alt={`${p.title} - ${p.scope} by Zaina Solutions`}
-                    fill
-                    sizes={
-                      i % 5 === 0
-                        ? "(max-width: 640px) 92vw, 88rem"
-                        : "(max-width: 640px) 92vw, 44vw"
-                    }
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    priority={i < 2}
-                  />
+          {list.map((p, i) => {
+            /* Every 5th card spans both columns; so does a last card that would otherwise sit alone. */
+            const wide = i % 5 === 0 || (i === list.length - 1 && i % 5 % 2 === 1);
+            return (
+              <motion.article
+                key={p.slug}
+                layout
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: Math.min(i, 5) * 0.05 }}
+                className={cn(wide && "sm:col-span-2")}
+              >
+                <Link href={`/work/${p.slug}`} className="group block">
                   <div
-                    aria-hidden
-                    className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-void/10"
-                  />
-                  <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2">
-                    <span className="label-mono rounded-full border border-line-strong bg-void/85 px-3 py-1.5 text-[0.54rem] text-paper backdrop-blur-md">
-                      {p.tag}
-                    </span>
-                    {isOwnProduct(p) && <ProductBadge />}
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
-                    <div>
-                      <span className="label-mono text-[0.56rem] text-paper/60">
-                        {p.category} · {p.year}
+                    className={cn(
+                      "relative w-full overflow-hidden rounded-2xl border border-line bg-elevated transition-colors duration-500 group-hover:border-line-strong",
+                      wide ? "aspect-[16/9]" : "aspect-[4/3]"
+                    )}
+                  >
+                    <Image
+                      src={coverOf(p)}
+                      alt={`${p.title} - ${p.scope} by Zaina Solutions`}
+                      fill
+                      sizes={
+                        wide
+                          ? "(max-width: 640px) 92vw, 88rem"
+                          : "(max-width: 640px) 92vw, 44vw"
+                      }
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      priority={i < 2}
+                    />
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-void/10"
+                    />
+                    <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2">
+                      <span className="label-mono rounded-full border border-line-strong bg-void/85 px-3 py-1.5 text-[0.54rem] text-paper backdrop-blur-md">
+                        {p.tag}
                       </span>
-                      <h2 className="mt-2 font-display text-xl font-medium leading-tight tracking-tight text-paper sm:text-2xl">
-                        {p.title}
-                      </h2>
-                      <p className="mt-2 max-w-lg font-sans text-[0.82rem] leading-relaxed text-paper/70">
-                        {p.blurb}
-                      </p>
+                      {isOwnProduct(p) && <ProductBadge />}
                     </div>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal">
-                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
+                      <div>
+                        <span className="label-mono text-[0.56rem] text-paper/60">
+                          {p.category} · {p.year}
+                        </span>
+                        <h2 className="mt-2 font-display text-xl font-medium leading-tight tracking-tight text-paper sm:text-2xl">
+                          {p.title}
+                        </h2>
+                        <p className="mt-2 max-w-lg font-sans text-[0.82rem] leading-relaxed text-paper/70">
+                          {p.blurb}
+                        </p>
+                      </div>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal">
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            </motion.article>
-          ))}
+                </Link>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </div>

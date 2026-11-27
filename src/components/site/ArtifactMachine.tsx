@@ -15,6 +15,8 @@ import {
   MonitorSmartphone,
   PenTool,
   Sofa,
+  Sparkles,
+  SprayCan,
   Store,
   Wrench,
   type LucideIcon,
@@ -61,6 +63,11 @@ const MATCHES: Match[] = [
     business: { label: "Hardware shop", line: "“Do you stock it?” calls all day", icon: Wrench },
     student: { label: "Frontend Developer", line: "Catalogues that order on WhatsApp", icon: Code2 },
     slug: "nellissery",
+  },
+  {
+    business: { label: "Perfume house", line: "Eight scents, one bottle shape", icon: SprayCan },
+    student: { label: "Creative Developer", line: "A dawn rendered frame by frame", icon: Sparkles },
+    slug: "daube",
   },
 ];
 

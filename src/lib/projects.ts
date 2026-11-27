@@ -311,6 +311,78 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "daube",
+    title: "D’AŪBE",
+    category: "Websites",
+    tag: "Website + Billing",
+    blurb:
+      "A scroll-driven website for a perfume house - eight parfums and eighteen perfume oils, with every website order landing in the shop's billing software.",
+    srcs: [
+      "/work/daube-1.webp",
+      "/work/daube-2.webp",
+      "/work/daube-3.webp",
+      "/work/daube-4.webp",
+      "/work/daube-5.webp",
+    ],
+    url: "https://daube.in/",
+    client: "D’AŪBE by Balad",
+    sector: "Luxury fragrance",
+    year: "2026",
+    scope: "Brand website, online orders & billing software",
+    services: ["Website Development", "App Development", "UI/UX Design"],
+    stack: [
+      "HTML / CSS / JavaScript",
+      "Canvas scroll animation",
+      "Python image rendering",
+      "React + TypeScript",
+      "Supabase / PostgreSQL",
+      "Vercel",
+    ],
+    overview:
+      "D’AŪBE - French for \"of the dawn\" - is the perfume house from the makers of Balad Perfumes. It sells eight parfums in one flacon shape, in brown or grey, and a line of perfume oils in a crystal decanter. We built its website and its billing software, and connected the two.",
+    sections: [
+      {
+        heading: "The challenge",
+        body:
+          "Every D’AŪBE parfum comes in the same flacon. Only the colour and the name change. On a screen, that can make eight perfumes look like one product shown eight times. The site had to tell the scents apart where nobody can smell them, and turn interest into an order the shop can act on.",
+      },
+      {
+        heading: "Our approach",
+        body:
+          "We built the site around the brand's name. The opening is one dawn: as you scroll, the night sky turns to sunrise behind the flacon, and each hour belongs to a parfum - Noche at 00:00, Durra at 04:10, Tamra at 05:20, Fuego at 05:48 and Alba at 07:15. The scenes are rendered frame by frame from the real bottle and move with the scroll. The flacon itself is drawn live on top so it stays sharp on high-resolution screens, and phones load lighter frames so the animation stays smooth. Further down, a flacon section takes the bottle apart - matte body, ribbed cap, one fine spray - before the full collection of eight parfums and the Crystal Collection of eighteen perfume oils, each shown in its own decanter.",
+      },
+      {
+        heading: "From website order to bill",
+        body:
+          "The bag and checkout are real. A customer picks parfums, or oils in 3, 6 or 12 ml, enters their details and places the order; nothing is paid online. The order arrives in the billing software we built for the brand. Staff see the customer's address and items, call or WhatsApp them in one tap, and turn the order into a bill with one click. The day-close report then shows counter and online sales separately. The same software runs two GST businesses - Balad Perfumes and D’AŪBE - each with its own bill series, stock, customers and reports, prints an 80 mm thermal receipt, and gives owners, managers and cashiers different permissions.",
+      },
+      {
+        heading: "The outcome",
+        body:
+          "A perfume website that sells the idea of each scent rather than eight identical bottles - and every order it takes lands in the same system as the shop's counter sales.",
+      },
+    ],
+    delivered: [
+      "Scroll-driven dawn opening, rendered frame by frame from the real flacon",
+      "Eight parfums with prices, and a Crystal Collection of eighteen perfume oils",
+      "Bag and checkout that send orders straight to the shop's billing",
+      "Billing software for two GST businesses: bills, returns, stock, customers and GST reports",
+      "80 mm thermal receipts, and owner, manager and cashier logins",
+      "Live on daube.in and daubebybalad.com, with a links page for the business-card QR",
+    ],
+    metaTitle: "D’AŪBE - Perfume Website & Billing Software Case Study",
+    metaDescription:
+      "How Zaina Solutions built D’AŪBE's website - a scroll-driven dawn for eight parfums and eighteen perfume oils - and the billing software its website orders flow into.",
+    keywords: [
+      "perfume website design",
+      "luxury brand website",
+      "scroll animation website",
+      "e-commerce website Kerala",
+      "GST billing software",
+      "retail billing software",
+    ],
+  },
+  {
     slug: "tbi-mesce",
     title: "TBI MESCE",
     category: "Websites",

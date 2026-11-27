@@ -26,4 +26,5 @@ export const CLIENTS: Client[] = [
   { name: "MIS Data Automate", logo: "mis-data-automate.png", slug: "mis-vector" },
   { name: "KHDEC Engineering Consultancy", logo: "khdec.png", slug: "khdec-quotation" },
   { name: "Veridian Foodstuff Trading", logo: "veridian.png", slug: "veridian-foodstuff" },
+  { name: "D’AŪBE", logo: "daube.png", slug: "daube" },
 ];
