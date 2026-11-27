@@ -314,32 +314,29 @@ export const PROJECTS: Project[] = [
     slug: "daube",
     title: "D’AŪBE",
     category: "Websites",
-    tag: "Website + Billing",
+    tag: "Website",
     blurb:
-      "A scroll-driven website for a perfume house - eight parfums and eighteen perfume oils, with every website order landing in the shop's billing software.",
+      "A scroll-driven website for a perfume house - eight parfums and eighteen perfume oils, with a bag and checkout that send orders straight to the shop.",
     srcs: [
       "/work/daube-1.webp",
       "/work/daube-2.webp",
       "/work/daube-3.webp",
       "/work/daube-4.webp",
-      "/work/daube-5.webp",
     ],
     url: "https://daube.in/",
     client: "D’AŪBE by Balad",
     sector: "Luxury fragrance",
     year: "2026",
-    scope: "Brand website, online orders & billing software",
-    services: ["Website Development", "App Development", "UI/UX Design"],
+    scope: "Brand website with online ordering",
+    services: ["Website Development", "UI/UX Design"],
     stack: [
       "HTML / CSS / JavaScript",
       "Canvas scroll animation",
       "Python image rendering",
-      "React + TypeScript",
-      "Supabase / PostgreSQL",
       "Vercel",
     ],
     overview:
-      "D’AŪBE - French for \"of the dawn\" - is the perfume house from the makers of Balad Perfumes. It sells eight parfums in one flacon shape, in brown or grey, and a line of perfume oils in a crystal decanter. We built its website and its billing software, and connected the two.",
+      "D’AŪBE - French for \"of the dawn\" - is the perfume house from the makers of Balad Perfumes. It sells eight parfums in one flacon shape, in brown or grey, and a line of perfume oils in a crystal decanter.",
     sections: [
       {
         heading: "The challenge",
@@ -352,34 +349,95 @@ export const PROJECTS: Project[] = [
           "We built the site around the brand's name. The opening is one dawn: as you scroll, the night sky turns to sunrise behind the flacon, and each hour belongs to a parfum - Noche at 00:00, Durra at 04:10, Tamra at 05:20, Fuego at 05:48 and Alba at 07:15. The scenes are rendered frame by frame from the real bottle and move with the scroll. The flacon itself is drawn live on top so it stays sharp on high-resolution screens, and phones load lighter frames so the animation stays smooth. Further down, a flacon section takes the bottle apart - matte body, ribbed cap, one fine spray - before the full collection of eight parfums and the Crystal Collection of eighteen perfume oils, each shown in its own decanter.",
       },
       {
-        heading: "From website order to bill",
+        heading: "Ordering",
         body:
-          "The bag and checkout are real. A customer picks parfums, or oils in 3, 6 or 12 ml, enters their details and places the order; nothing is paid online. The order arrives in the billing software we built for the brand. Staff see the customer's address and items, call or WhatsApp them in one tap, and turn the order into a bill with one click. The day-close report then shows counter and online sales separately. The same software runs two GST businesses - Balad Perfumes and D’AŪBE - each with its own bill series, stock, customers and reports, prints an 80 mm thermal receipt, and gives owners, managers and cashiers different permissions.",
+          "The bag and checkout are real. A customer picks parfums, or oils in 3, 6 or 12 ml, enters their details and places the order. Nothing is paid online: the shop calls to confirm. Each order goes straight into the billing software we also built for Balad and D’AŪBE, where staff turn it into a bill. The site runs on two domains, daube.in and daubebybalad.com, and a links page at daube.in/connect serves the QR code on the brand's business cards.",
       },
       {
         heading: "The outcome",
         body:
-          "A perfume website that sells the idea of each scent rather than eight identical bottles - and every order it takes lands in the same system as the shop's counter sales.",
+          "A perfume website that sells the idea of each scent rather than eight identical bottles, and passes every order straight to the shop.",
       },
     ],
     delivered: [
       "Scroll-driven dawn opening, rendered frame by frame from the real flacon",
+      "Flacon section: matte body, ribbed cap and a gold spray",
       "Eight parfums with prices, and a Crystal Collection of eighteen perfume oils",
-      "Bag and checkout that send orders straight to the shop's billing",
-      "Billing software for two GST businesses: bills, returns, stock, customers and GST reports",
-      "80 mm thermal receipts, and owner, manager and cashier logins",
+      "Bag and checkout that send orders straight to the shop's billing software",
+      "Lighter animation frames for phones",
       "Live on daube.in and daubebybalad.com, with a links page for the business-card QR",
     ],
-    metaTitle: "D’AŪBE - Perfume Website & Billing Software Case Study",
+    metaTitle: "D’AŪBE - Luxury Perfume Website Case Study",
     metaDescription:
-      "How Zaina Solutions built D’AŪBE's website - a scroll-driven dawn for eight parfums and eighteen perfume oils - and the billing software its website orders flow into.",
+      "How Zaina Solutions built the D’AŪBE website - a scroll-driven dawn for eight parfums and eighteen perfume oils, with online orders sent straight to the shop.",
     keywords: [
       "perfume website design",
       "luxury brand website",
       "scroll animation website",
       "e-commerce website Kerala",
+    ],
+  },
+  {
+    slug: "balad-daube-billing",
+    title: "Billing Software",
+    category: "Software",
+    tag: "Billing Software",
+    blurb:
+      "GST billing for two perfume businesses - counter bills, stock, customers and reports, with website orders that turn into bills.",
+    srcs: [
+      "/work/balad-daube-billing-1.webp",
+      "/work/balad-daube-billing-2.webp",
+      "/work/balad-daube-billing-3.webp",
+      "/work/balad-daube-billing-4.webp",
+    ],
+    client: "Balad Perfumes & D’AŪBE",
+    sector: "Fragrance retail · Kozhikode",
+    year: "2026",
+    scope: "Point-of-sale billing software",
+    services: ["App Development", "UI/UX Design"],
+    stack: ["React + TypeScript", "Vite", "Tailwind CSS", "Supabase / PostgreSQL", "Vercel"],
+    overview:
+      "Balad Perfumes and its perfume house D’AŪBE are two separate businesses, each with its own GST registration. We built one billing system that runs both - from the counter to the GST summary - and takes in the orders placed on the D’AŪBE website.",
+    sections: [
+      {
+        heading: "The challenge",
+        body:
+          "A perfume counter sells the same scent in several sizes, takes cash, UPI or card, and needs GST worked out on every line. Two registered businesses double all of it - two bill series, two stocks, two sets of reports. And the D’AŪBE website adds orders that arrive with no bill at all.",
+      },
+      {
+        heading: "Our approach",
+        body:
+          "One app switches between the two businesses, and each keeps its own GST number, bill series, stock, customers and reports. Every rule - prices, discounts, GST, stock movements and who may do what - lives in the database rather than on the screen, so a bill is worked out the same way on every device. We tested the bill maths against the database on 300 random carts, and every total matched to the paisa. While a bill is being built, the counter shows the 80 mm thermal receipt exactly as it will print. Items can be searched by name or code, or scanned. Owners, managers and cashiers each get their own permissions, down to how much discount a cashier may give.",
+      },
+      {
+        heading: "Website orders",
+        body:
+          "Orders placed on daube.in land in an Orders tab with the customer's address and items. Staff call or WhatsApp the customer in one tap, then press Make the bill, and the counter opens with the order already filled in. Once billed, the order closes and counts as an online sale, and the day-close report shows counter and online sales side by side.",
+      },
+      {
+        heading: "The outcome",
+        body:
+          "One system for both businesses' counters, stock and GST, with the website's orders in the same books as walk-in sales.",
+      },
+    ],
+    delivered: [
+      "Counter billing with a live 80 mm receipt preview and barcode scanning",
+      "Bills, returns with credit notes, and cancellations",
+      "Stock with purchases, adjustments, CSV import and a full stock ledger",
+      "Customer records with optional loyalty points",
+      "Day close, GST summary with CSV export, and item sales reports",
+      "Orders from the D’AŪBE website that become bills in one click",
+      "Owner, manager and cashier logins across two GST businesses",
+    ],
+    metaTitle: "Billing Software for Balad Perfumes & D’AŪBE - Case Study",
+    metaDescription:
+      "How Zaina Solutions built GST billing software for two perfume businesses - counter bills with thermal receipts, stock, reports, staff roles, and website orders that become bills.",
+    keywords: [
       "GST billing software",
       "retail billing software",
+      "POS software Kerala",
+      "perfume shop billing software",
+      "custom business software Kerala",
     ],
   },
   {
