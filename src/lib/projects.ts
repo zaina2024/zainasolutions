@@ -708,7 +708,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "veridian-foodstuff",
     title: "Veridian Foodstuff",
-    category: "Websites",
+    category: "E-commerce",
     tag: "E-commerce Demo",
     blurb:
       "A storefront demo for a UAE trader of Indian spices - built for shoppers and bulk buyers alike, with a request-for-quote flow.",
@@ -865,7 +865,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "balad-perfumes",
     title: "Balad Perfumes",
-    category: "Websites",
+    category: "E-commerce",
     tag: "E-commerce Concept",
     blurb:
       "A storefront redesign concept for a Kozhikode perfume house - 80 fragrances with notes and scent families, in a dark oud-night palette.",
