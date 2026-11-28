@@ -1,4 +1,4 @@
-export type Category = "Websites" | "Software" | "Products" | "Branding" | "UI/UX";
+export type Category = "Websites" | "E-commerce" | "Software" | "Products" | "Branding" | "UI/UX";
 
 /**
  * "client"  - built for a paying client
@@ -313,7 +313,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "daube",
     title: "D’AŪBE",
-    category: "Websites",
+    category: "E-commerce",
     tag: "Website",
     blurb:
       "A scroll-driven website for a perfume house - eight parfums and eighteen perfume oils, with a bag and checkout that send orders straight to the shop.",
@@ -1269,7 +1269,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const CATEGORIES: Category[] = ["Websites", "Software", "Products", "Branding", "UI/UX"];
+export const CATEGORIES: Category[] = ["Websites", "E-commerce", "Software", "Products", "Branding", "UI/UX"];
 
 export const img = (pg: number) => `/work/pg-${String(pg).padStart(2, "0")}.webp`;
 export const coverOf = (p: Project) => p.srcs?.[0] ?? img(p.cover ?? 0);

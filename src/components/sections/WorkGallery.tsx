@@ -11,16 +11,17 @@ import { ProductBadge } from "@/components/ui/ProductBadge";
 import { cn } from "@/lib/utils";
 import { PROJECTS, coverOf, isOwnProduct, type Category } from "@/lib/projects";
 
-const TABS = ["All", "Websites", "Software", "Products", "Branding", "UI/UX"] as const;
+const TABS = ["All", "Websites", "E-commerce", "Software", "Products", "Branding", "UI/UX"] as const;
 type Tab = (typeof TABS)[number];
 
 export function WorkGallery() {
   const [cat, setCat] = useState<Tab>("All");
 
-  // Deep links from the Services section: /work#websites, #software, #products, #branding, #uiux
+  // Deep links from the Services section: /work#websites, #ecommerce, #software, #products, #branding, #uiux
   useEffect(() => {
     const map: Record<string, Tab> = {
       websites: "Websites",
+      ecommerce: "E-commerce",
       software: "Software",
       products: "Products",
       branding: "Branding",
