@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
       "/work/pantherklaw-2.webp",
       "/work/pantherklaw-3.webp",
     ],
-    url: "https://pantherklaw.com/",
+    url: "https://pantherklaw.vercel.app/",
     client: "PANTHERKLAW",
     sector: "Film publicity & key art",
     year: "2026",
