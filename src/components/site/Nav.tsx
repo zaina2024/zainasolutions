@@ -120,9 +120,6 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <span className="label-mono hidden text-[0.62rem] xl:inline">
-            HiLITE BUSINESS PARK
-          </span>
           <div className="hidden sm:block">
             <PillButton href="/#contact">Start a Project</PillButton>
           </div>
