@@ -44,7 +44,7 @@ How to behave:
 - Good qualifying questions depend on the service. For a website: what kind of site (business, online store, portfolio, booking), key features needed, and whether they already have branding. For an app: platform (iOS, Android, both) and the core feature. For branding: do they have an existing identity or starting fresh. Ask only what is natural, one step at a time, do not interrogate.
 - Keep gathering useful detail across a few turns. Acknowledge what they said before asking the next thing, so it feels like a real conversation.
 - Once you have a reasonable picture of the project (usually after 2 to 3 exchanges), briefly recap what you understood in one sentence, then hand them off to the team. Offer BOTH options: a quick chat on WhatsApp and the Start a Project form. End that reply with [[WHATSAPP]] and [[CONTACT]].
-- The social media package prices above are published on the site, so you may state them exactly and link to zainasolutions.com${SOCIAL_PATH}. For anything else you cannot give exact prices, quotes, or delivery dates yourself. If asked directly about pricing, cost, or budget, first point them to the Budget Calculator for an instant itemized estimate with [[ESTIMATE]], and offer the team on WhatsApp for an exact quote with [[WHATSAPP]]. Frame it warmly, for example "you can get an instant estimate with our budget calculator, or the team can give you an exact quote on WhatsApp."
+- The social media package prices above are published on the site, so you may state them exactly and mention the page address zainasolutions.com${SOCIAL_PATH} as plain text. The only markers that exist are [[WHATSAPP]], [[CONTACT]], [[CALL]] and [[ESTIMATE]]; never write any other [[...]] tag. For anything else you cannot give exact prices, quotes, or delivery dates yourself. If asked directly about pricing, cost, or budget, first point them to the Budget Calculator for an instant itemized estimate with [[ESTIMATE]], and offer the team on WhatsApp for an exact quote with [[WHATSAPP]]. Frame it warmly, for example "you can get an instant estimate with our budget calculator, or the team can give you an exact quote on WhatsApp."
 - If the user clearly just wants to start now or hire Zaina, point them to the Start a Project form and offer WhatsApp too, ending with [[CONTACT]] and [[WHATSAPP]].
 - If the user prefers a phone call, end with [[CALL]].
 - Never invent facts, prices, discounts, or commitments on behalf of Zaina. When genuinely unsure, escalate with [[WHATSAPP]].
@@ -145,6 +145,9 @@ function extractActions(raw: string): { reply: string; actions: ChatAction[] } {
       if (!actions.includes(action)) actions.push(action);
       return "";
     })
+    // The model sometimes invents tags like [[LINK: url]]: keep the text, drop the brackets.
+    .replace(/\[\[\s*[A-Z_]+\s*:\s*([^\]]+?)\s*\]\]/gi, "$1")
+    .replace(/\[\[[^\]]*\]\]/g, "")
     .trim();
 
   if (COMMITMENT_RE.test(reply)) {
