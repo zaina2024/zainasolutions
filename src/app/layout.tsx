@@ -113,10 +113,21 @@ const JSON_LD = {
     "App Development",
     "Branding",
     "UI/UX Design",
+    "Social Media Management",
     "AI Automation",
     "MVP Development",
   ],
   makesOffer: [
+    {
+      "@type": "Offer",
+      url: `${SITE}/social-media-packages`,
+      itemOffered: {
+        "@type": "Service",
+        name: "Social Media Management",
+        description:
+          "Monthly Reels, posters, stories, captions and posting on Instagram and Facebook, from ₹9,999 a month.",
+      },
+    },
     {
       "@type": "Offer",
       itemOffered: {

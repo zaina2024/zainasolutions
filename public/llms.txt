@@ -18,12 +18,25 @@
 - App Development: native iOS and Android applications.
 - Branding: identity systems and brand strategy.
 - UI/UX Design: product and interface design.
+- Social Media Management (Zaina Productions): monthly Reels, posters, stories, captions and posting on Instagram and Facebook. Published packages at https://zainasolutions.com/social-media-packages.
 - AI Automation (coming soon): AI-powered workflow automation.
 - MVP Development (coming soon): idea to launchable product, fast.
 
 ## How Zaina works
 
 Zaina Solutions connects skilled student creators - developers, designers, and marketers, trained under expert mentorship - with real business projects. This removes traditional agency overhead, so startups and small businesses get professional outcomes at an affordable cost, while students earn hands-on, portfolio-ready experience. This is the "student-powered studio" model referenced throughout the site.
+
+## Social media packages (Zaina Productions)
+
+Monthly social media management for Instagram and Facebook, published at https://zainasolutions.com/social-media-packages. Every post is sent to the client on WhatsApp for approval before it goes live.
+
+- Starter, ₹9,999 a month: 12 posters, 4 Reels (up to 30 seconds), 1 round of changes per post, monthly report.
+- Growth, ₹19,999 a month: 16 posters, 8 Reels (up to 45 seconds), 12 story designs, voice-over on Reels, 1 managed Meta ad campaign, 4 Google Business Profile posts, 2 rounds of changes, report plus a 30-minute call.
+- Premium, ₹34,999 a month: 20 posters, 12 Reels (up to 60 seconds), 20 story designs, voice-over, up to 3 managed Meta ad campaigns, 8 Google Business Profile posts, a 4-hour shoot day each month, same-day changes, report plus a strategy call.
+- Every package: monthly content calendar, captions and hashtags in English or Malayalam, posting on Instagram and Facebook, monthly report.
+- Profile setup: ₹4,999 one time, free when the first 3 months are paid in advance.
+- Add-ons: extra Reel ₹2,000, extra poster or festival post ₹600, carousel post ₹1,200, shoot day ₹7,500, extra Meta ad campaign ₹3,000.
+- Terms: paid monthly in advance, minimum 3 months, Meta ad budget paid by the client directly to Meta, the client keeps ownership of their accounts, customer replies stay with the client.
 
 ## Budget Calculator
 
@@ -32,12 +45,14 @@ At https://zainasolutions.com/#estimate there is an interactive Budget Calculato
 ## Pages
 
 - [Home](https://zainasolutions.com): company overview, services, model, budget calculator, and contact.
+- [Social Media Packages](https://zainasolutions.com/social-media-packages): Zaina Productions monthly social media management packages, prices, add-ons, a sample month, FAQ and terms.
 - [Selected Work](https://zainasolutions.com/work): portfolio of websites, business software, products, and brands, including Everything Supermarket, PantherKlaw, Nellissery Traders, MIS Vector, Top Vision Security, and Aardha Enterprises, plus Zaina's own products Go Beyond Gym, heyWash, and AddMyAds.
 
 ## Frequently asked questions
 
 - **What does Zaina Solutions do?** A technology company that turns ideas into digital assets - websites, apps, SaaS platforms, brand identities, and (coming soon) AI automation and MVP builds.
-- **How much does a website or app cost?** Zaina does not publish a fixed price list. Use the Budget Calculator at zainasolutions.com/#estimate for an instant itemized starting estimate, then share project details through the contact form or WhatsApp for an exact quote.
+- **How much does social media management cost?** Monthly packages are Starter ₹9,999, Growth ₹19,999 and Premium ₹34,999, listed at zainasolutions.com/social-media-packages. The Meta ad budget is separate.
+- **How much does a website or app cost?** Zaina does not publish a fixed price list for websites or apps. Use the Budget Calculator at zainasolutions.com/#estimate for an instant itemized starting estimate, then share project details through the contact form or WhatsApp for an exact quote.
 - **Does Zaina have a price or budget calculator?** Yes - zainasolutions.com/#estimate. It asks about project type, design, features, timeline, and hosting, then shows an itemized estimate instantly, no signup required.
 - **Is Zaina a good fit for a small business or startup with a limited budget?** Yes - the student-powered model exists specifically to make professional-quality work affordable for growing businesses.
 - **Does Zaina build mobile apps?** Yes, App Development (native iOS and Android) is one of the six core disciplines.

@@ -12,6 +12,7 @@ const EXPLORE = [
   { label: "Home", href: "/" },
   { label: "Work & Case Studies", href: "/work" },
   { label: "Services", href: "/#services" },
+  { label: "Social Media Packages", href: "/social-media-packages" },
   { label: "The Model", href: "/#model" },
   { label: "Budget Calculator", href: "/#estimate" },
   { label: "Leadership", href: "/#team" },
@@ -19,12 +20,13 @@ const EXPLORE = [
 ];
 
 const SERVICES = [
-  "Website Development",
-  "App Development",
-  "Branding",
-  "UI/UX Design",
-  "AI Automation",
-  "MVP Development",
+  { label: "Website Development", href: "/#services" },
+  { label: "App Development", href: "/#services" },
+  { label: "Branding", href: "/#services" },
+  { label: "UI/UX Design", href: "/#services" },
+  { label: "Social Media Management", href: "/social-media-packages" },
+  { label: "AI Automation", href: "/#services" },
+  { label: "MVP Development", href: "/#services" },
 ];
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -95,8 +97,8 @@ export function Footer() {
             <p className="label-mono text-[0.6rem]">Services</p>
             <ul className="mt-5 space-y-3">
               {SERVICES.map((s) => (
-                <li key={s}>
-                  <FooterLink href="/#services">{s}</FooterLink>
+                <li key={s.label}>
+                  <FooterLink href={s.href}>{s.label}</FooterLink>
                 </li>
               ))}
             </ul>

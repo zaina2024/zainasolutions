@@ -17,6 +17,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { MaskText } from "@/components/ui/MaskText";
 import { PillButton } from "@/components/ui/PillButton";
 import { EASE_OUT, VIEWPORT_ONCE } from "@/lib/motion";
+import { MIN_PRICE, SOCIAL_PATH, inr } from "@/lib/social-packages";
 import { cn } from "@/lib/utils";
 
 type Service = {
@@ -195,6 +196,29 @@ export function Services() {
             <ServiceCard key={service.code} service={service} index={i} />
           ))}
         </div>
+
+        <Reveal delay={0.1}>
+          <Link
+            href={SOCIAL_PATH}
+            className="group glass mt-4 flex flex-col gap-4 rounded-xl p-6 transition-colors duration-300 hover:border-signal/60 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+          >
+            <div>
+              <span className="label-mono text-[0.62rem]">
+                <span className="text-signal">NEW</span> · ZAINA PRODUCTIONS
+              </span>
+              <p className="mt-3 font-display text-xl font-medium tracking-tight sm:text-2xl">
+                Social media management, from {inr(MIN_PRICE)} a month
+              </p>
+              <p className="mt-1.5 font-sans text-sm text-muted">
+                Reels, posters, stories and posting on Instagram and Facebook.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-2 font-sans text-sm font-medium text-paper">
+              See the packages
+              <ArrowUpRight className="size-4 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+            </span>
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

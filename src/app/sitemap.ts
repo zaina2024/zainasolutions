@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS, coverOf } from "@/lib/projects";
+import { SOCIAL_PATH } from "@/lib/social-packages";
 
 const SITE = "https://zainasolutions.com";
 
@@ -28,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
       images: [`${SITE}/work/opengraph-image`],
+    },
+    {
+      url: `${SITE}${SOCIAL_PATH}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${SITE}${SOCIAL_PATH}/opengraph-image`],
     },
     ...caseStudies,
     {

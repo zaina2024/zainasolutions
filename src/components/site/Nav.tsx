@@ -14,15 +14,22 @@ const NAV_ITEMS = [
   { id: "about", index: "01", label: "ABOUT", href: "/#about" },
   { id: "work", index: "02", label: "WORK", href: "/work" },
   { id: "services", index: "03", label: "SERVICES", href: "/#services" },
-  { id: "estimate", index: "04", label: "PRICING", href: "/#estimate" },
-  { id: "contact", index: "05", label: "CONTACT", href: "/#contact" },
+  { id: "social", index: "04", label: "SOCIAL MEDIA", href: "/social-media-packages" },
+  { id: "estimate", index: "05", label: "PRICING", href: "/#estimate" },
+  { id: "contact", index: "06", label: "CONTACT", href: "/#contact" },
+];
+
+/** Pages with their own route keep their nav item lit instead of tracking home sections. */
+const ROUTE_ITEMS: { prefix: string; id: string }[] = [
+  { prefix: "/work", id: "work" },
+  { prefix: "/social-media-packages", id: "social" },
 ];
 
 export function Nav() {
   const reduce = useReducedMotion();
   const ready = useIntroReady();
   const pathname = usePathname();
-  const onWork = pathname?.startsWith("/work") ?? false;
+  const routeItem = ROUTE_ITEMS.find((r) => pathname?.startsWith(r.prefix))?.id ?? null;
   const { scrollYProgress } = useScroll();
   const [active, setActive] = useState("top");
   const [scrolled, setScrolled] = useState(false);
@@ -36,8 +43,8 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    if (onWork) {
-      setActive("work");
+    if (routeItem) {
+      setActive(routeItem);
       return;
     }
     const els = NAV_ITEMS.map((i) => document.getElementById(i.id)).filter(
@@ -53,7 +60,7 @@ export function Nav() {
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [onWork]);
+  }, [routeItem]);
 
   return (
     <motion.header

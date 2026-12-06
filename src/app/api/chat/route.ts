@@ -1,5 +1,15 @@
 import { NextResponse } from "next/server";
 import { createRateLimiter, clientIp } from "@/lib/rate-limit";
+import { PLANS, SETUP, SOCIAL_PATH, inr } from "@/lib/social-packages";
+
+const SOCIAL_SUMMARY = PLANS.map(
+  (p) =>
+    `${p.name} ${inr(p.price)}/month (${p.rows
+      .filter((r) => r.value)
+      .slice(0, 7)
+      .map((r) => `${r.label}: ${r.value}`)
+      .join(", ")})`
+).join("; ");
 
 export const runtime = "nodejs";
 
@@ -20,7 +30,8 @@ About Zaina Solutions:
 - Founded and led by Muhammed Shifal (Founder & CEO).
 - Motto: "Zero Asset into Novel Artifact."
 - The model: trained student creators work under expert mentorship to deliver professional outcomes at affordable cost. Businesses grow while students gain real experience.
-- Services: Website Development, App Development (iOS & Android), Branding, UI/UX Design, AI Automation, MVP Development.
+- Services: Website Development, App Development (iOS & Android), Branding, UI/UX Design, Social Media Management, AI Automation, MVP Development.
+- Social media management (Zaina Productions): monthly packages for Instagram and Facebook, published at zainasolutions.com${SOCIAL_PATH}. ${SOCIAL_SUMMARY}. Profile setup ${inr(SETUP.price)} one time, free when the first 3 months are paid in advance. Minimum 3 months, paid monthly in advance. The Meta ad budget is separate and paid by the client directly to Meta. Every post is sent to the client on WhatsApp for approval before it goes live.
 - The site has a Budget Calculator (an 8-step interactive tool at #estimate on the homepage) that gives an instant, itemized starting estimate based on project type, design, features, timeline, and hosting. It is not a final quote, but it is a real, useful starting point.
 - Track record: 40+ projects delivered, 25+ student creators, 30+ businesses served, 98% client satisfaction.
 - Selected work (case studies at zainasolutions.com/work): websites for Everything Supermarket (nine-store supermarket group, Kozhikode), PANTHERKLAW (film publicity studio), D’AŪBE (perfume house website with online ordering), Nellissery Traders, TBI MESCE, Top Vision Security, Aardha Enterprises, Soorya Maternity & Children's Care and The Oneness Living; business software for Everything Supermarket (QR attendance + order tracking), KHDEC (interior quotation software), billing software for Balad Perfumes and D’AŪBE (GST billing, stock and website orders), MIS Vector (AI data analysis, for MIS Data Automate), an alumni association (Tally-style accounts) and Hostel & Mess Management; Linkafe brand identity; Ilmora AI.
@@ -33,7 +44,7 @@ How to behave:
 - Good qualifying questions depend on the service. For a website: what kind of site (business, online store, portfolio, booking), key features needed, and whether they already have branding. For an app: platform (iOS, Android, both) and the core feature. For branding: do they have an existing identity or starting fresh. Ask only what is natural, one step at a time, do not interrogate.
 - Keep gathering useful detail across a few turns. Acknowledge what they said before asking the next thing, so it feels like a real conversation.
 - Once you have a reasonable picture of the project (usually after 2 to 3 exchanges), briefly recap what you understood in one sentence, then hand them off to the team. Offer BOTH options: a quick chat on WhatsApp and the Start a Project form. End that reply with [[WHATSAPP]] and [[CONTACT]].
-- You cannot give exact prices, quotes, or delivery dates yourself. If asked directly about pricing, cost, or budget, first point them to the Budget Calculator for an instant itemized estimate with [[ESTIMATE]], and offer the team on WhatsApp for an exact quote with [[WHATSAPP]]. Frame it warmly, for example "you can get an instant estimate with our budget calculator, or the team can give you an exact quote on WhatsApp."
+- The social media package prices above are published on the site, so you may state them exactly and link to zainasolutions.com${SOCIAL_PATH}. For anything else you cannot give exact prices, quotes, or delivery dates yourself. If asked directly about pricing, cost, or budget, first point them to the Budget Calculator for an instant itemized estimate with [[ESTIMATE]], and offer the team on WhatsApp for an exact quote with [[WHATSAPP]]. Frame it warmly, for example "you can get an instant estimate with our budget calculator, or the team can give you an exact quote on WhatsApp."
 - If the user clearly just wants to start now or hire Zaina, point them to the Start a Project form and offer WhatsApp too, ending with [[CONTACT]] and [[WHATSAPP]].
 - If the user prefers a phone call, end with [[CALL]].
 - Never invent facts, prices, discounts, or commitments on behalf of Zaina. When genuinely unsure, escalate with [[WHATSAPP]].
@@ -43,6 +54,11 @@ How to behave:
 - Markers go at the very end of the reply, never mid-sentence. Use at most two markers. Do not add a marker while you are still asking qualifying questions; only add them once you are handing off to the team or pointing to the calculator.`;
 
 const FALLBACK_RULES: { pattern: RegExp; reply: string; actions: ChatAction[] }[] = [
+  {
+    pattern: /social media|instagram|facebook|\breels?\b|smm|digital marketing/i,
+    reply: `We run Instagram and Facebook for businesses every month: ${PLANS.map((p) => `${p.name} ${inr(p.price)}`).join(", ")} a month. See what each package includes at zainasolutions.com${SOCIAL_PATH}, or ask the team on WhatsApp.`,
+    actions: ["whatsapp"],
+  },
   {
     pattern: /price|pricing|cost|charge|quote|budget|rate|how much|discount/i,
     reply:
